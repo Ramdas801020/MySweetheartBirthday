@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>My Princess | Epic Birthday Celebration 🎂</title>
+  <!-- Google Fonts: elegant and playful combination -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Anime.js for smooth animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffd4e2 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #4a2b2f;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffe0e7;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f5a3b8;
+      border-radius: 10px;
+    }
+
+    /* floating confetti particles */
+    .confetti-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* hero section with 3D effect */
+    .hero {
+      text-align: center;
+      padding: 3rem 2rem 4rem;
+      border-radius: 90px 90px 60px 60px;
+      background: rgba(255, 245, 250, 0.85);
+      backdrop-filter: blur(8px);
+      margin-bottom: 2.5rem;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.1), inset 0 1px 2px rgba(255,255,255,0.8);
+      transition: all 0.4s;
+    }
+
+    .hero h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 5rem;
+      background: linear-gradient(135deg, #d43f6b, #b22b54, #ff8da1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 15px rgba(255,200,215,0.9);
+      animation: glowPulse 2s infinite;
+    }
+
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 2px #ffb7c9; }
+      50% { text-shadow: 0 0 20px #ff9eb6; }
+      100% { text-shadow: 0 0 2px #ffb7c9; }
+    }
+
+    .petnames {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0 1.5rem;
+    }
+
+    .pet {
+      background: linear-gradient(135deg, #fff0f5, #ffe3ec);
+      padding: 0.7rem 1.8rem;
+      border-radius: 80px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #c43a6b;
+      box-shadow: 0 8px 18px #ffbfcf;
+      transition: transform 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(2px);
+    }
+    .pet i { margin-right: 8px; color: #ff8da1; }
+    .pet:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 12px 22px #f5a3b8; }
+
+    .birthday-date {
+      font-size: 2rem;
+      font-weight: 800;
+      background: #ffedf2;
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      border-radius: 70px;
+      margin-top: 1rem;
+      color: #b14266;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      letter-spacing: 1px;
+    }
+
+    /* new large nickname wave */
+    .nicknames-wave {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .nickname-item {
+      background: #ffe3ec;
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      color: #b8416a;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+    .nickname-item:hover { transform: scale(1.05); background: #ffd6e3; }
+
+    /* photo gallery grid (enlarged, more interactive) */
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 3.5rem 0 2rem;
+      position: relative;
+      color: #a13557;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 5px;
+      background: linear-gradient(90deg, #f5a3b8, #ffccdb);
+      margin: 12px auto;
+      border-radius: 5px;
+    }
+
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .photo-card {
+      position: relative;
+      width: 350px;
+      overflow: hidden;
+      border-radius: 45px;
+      background: white;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+      transition: 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 35px 50px rgba(212,63,107,0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .photo-card:hover img { transform: scale(1.03); }
+
+    .photo-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: white;
+      text-align: center;
+    }
+    .photo-overlay h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .photo-overlay p { font-size: 1rem; font-weight: 500; }
+
+    /* memories grid bigger */
+    .memories-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .memory-card {
+      background: #fff9fb;
+      width: 300px;
+      padding: 2rem 1rem;
+      border-radius: 55px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+    }
+    .memory-card:hover { transform: translateY(-12px); background: #fff0f6; box-shadow: 0 28px 35px -12px #c94e74; }
+    .memory-card i { font-size: 3.8rem; color: #e97a9a; margin-bottom: 1rem; }
+    .memory-card h3 { font-size: 1.8rem; font-weight: 800; margin: 0.8rem 0; color: #c54c74; }
+
+    /* extended timeline with extra icons */
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2.5rem 0;
+    }
+    .timeline-item {
+      background: white;
+      flex: 1 1 200px;
+      border-radius: 70px;
+      padding: 1.5rem 0.8rem;
+      text-align: center;
+      transition: all 0.2s;
+      border: 1px solid #ffd6e3;
+    }
+    .timeline-item i { font-size: 2.8rem; color: #e65c84; }
+    .timeline-item span { font-weight: 800; margin-top: 0.8rem; font-size: 1.1rem; display: block; color: #b23b60; }
+
+    /* letter section bigger & more touching */
+    .letter {
+      background: #fff2f7;
+      border-radius: 100px 80px 100px 80px;
+      padding: 3rem 3rem;
+      margin: 3rem 0;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border: 2px solid #ffd9e4;
+    }
+    .letter p { font-size: 1.5rem; line-height: 1.6; font-weight: 500; color: #5c3e46; }
+
+    /* new countdown timer for birthday */
+    .countdown-box {
+      background: #ffdfea;
+      border-radius: 80px;
+      padding: 1.2rem;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      font-size: 1.3rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+    .countdown-timer div { background: white; padding: 0.5rem 1rem; border-radius: 60px; min-width: 90px; }
+
+    /* surprise button & birthday wishlist */
+    .footer-message {
+      text-align: center;
+      background: linear-gradient(145deg, #fccfdf, #ffc0d3);
+      padding: 2.5rem;
+      border-radius: 70px;
+      margin: 2.5rem 0;
+    }
+    .btn-love {
+      background: #d43f6b;
+      border: none;
+      color: white;
+      padding: 16px 36px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      border-radius: 70px;
+      margin-top: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 0 0 #852c49;
+    }
+    .btn-love:active { transform: translateY(3px); box-shadow: 0 4px 0 0 #852c49; }
+
+    /* modal grande */
+    .surprise-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(12px);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: #fff2f0;
+      max-width: 550px;
+      width: 90%;
+      padding: 2.5rem;
+      border-radius: 85px;
+      text-align: center;
+      animation: pop 0.4s ease;
+      border: 4px solid #ffbfcf;
+    }
+    .modal-content i { font-size: 4rem; color: #ff6680; }
+    .close-modal { margin-top: 20px; background: #ff9bb3; border: none; padding: 12px 30px; border-radius: 60px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+    /* Image fallback style */
+    .photo-card img.error-fallback { object-fit: contain; background: #ffe0e7; padding: 20px; }
+
+    /* new floating hearts extra styles */
+    .floating-heart { position: fixed; pointer-events: none; z-index: 9999; font-size: 1.5rem; opacity: 0.8; animation: floatUp 3s ease-out forwards; }
+    @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-200px) scale(1.5); opacity: 0; } }
+
+    @media (max-width: 780px) {
+      .hero h1 { font-size: 3.2rem; }
+      .pet { font-size: 1rem; }
+      .letter p { font-size: 1.1rem; }
+      .section-title { font-size: 2rem; }
+      .photo-card { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+<div class="confetti-bg" id="confettiCanvas"></div>
+<div class="container">
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>🎉 Happy Birthday, My Forever Princess! 🎉</h1>
+    <div class="petnames">
+      <span class="pet"><i class="fas fa-heart"></i> Baby</span>
+      <span class="pet"><i class="fas fa-smile-wink"></i> Bala</span>
+      <span class="pet"><i class="fas fa-crown"></i> Bae</span>
+      <span class="pet"><i class="fas fa-star"></i> Babe</span>
+      <span class="pet"><i class="fas fa-candy-cane"></i> Sweetie</span>
+      <span class="pet"><i class="fas fa-heartbeat"></i> Sweetheart</span>
+      <span class="pet"><i class="fas fa-gem"></i> Princess</span>
+      <span class="pet"><i class="fas fa-rose"></i> Jaan</span>
+    </div>
+    <div class="birthday-date">
+      🎂✨ 12th JUNE 2026 ✨🎂
+    </div>
+    <div style="margin-top: 1.8rem;">
+      <i class="fas fa-infinity heartbeat" style="font-size: 2.5rem; color:#e26a8f;"></i>
+    </div>
+  </div>
+
+  <!-- Lovers Nicknames Extended -->
+  <div class="nicknames-wave">
+    <span class="nickname-item">✨ Baby ✨</span>
+    <span class="nickname-item">💗 Bala 💗</span>
+    <span class="nickname-item">💖 Bae 💖</span>
+    <span class="nickname-item">🌸 Babe 🌸</span>
+    <span class="nickname-item">🍭 Sweetie 🍭</span>
+    <span class="nickname-item">🌹 Sweetheart 🌹</span>
+    <span class="nickname-item">👑 Princess 👑</span>
+    <span class="nickname-item">💎 My World 💎</span>
+  </div>
+
+<div class="letter">
+    <i class="fas fa-heart" style="font-size:60px;color:#ff4d88;"></i>
+
+    <h2 style="font-size:3rem;color:#d43f6b;margin:20px 0;">
+        🎂 Happy Birthday My Princess 🎂
+    </h2>
+
+    <p style="font-size:1.5rem;line-height:2;">
+        My Dearest Baby, Bala, Bae, Sweetheart, Princess ❤️<br><br>
+
+        Aajcha divas majhyasathi khup special aahe karan ha divas
+        majhya ayushyatli sarvat sundar mulgi ya jagat aali. 🌹
+
+        Tujha smile baghitla ki maze sarv tension visarto,
+        tujha voice aikla ki manala shanti milte,
+        ani tujhi saath milali ki mala watta mi jagatil sarvat lucky manus aahe. 💞
+
+        Tujhyasobat kelelya pratyek chat,
+        ratri kelelya video calls,
+        ekatra firlele raste,
+        samudra kinari ghalavlele kshan,
+        ani aaplya sarv athavani majhya hrudayat nehmich jivant rahatil. ❤️
+
+        Tu fakta mazi girlfriend nahi,
+        tu mazi best friend,
+        mazi strength,
+        maza support system,
+        ani majhya ayushyachi sarvat sundar goshta aahes. 👑
+
+        Mi devakade fakta ekach prarthana karto —
+        tu nehmich hasat raha,
+        tujhya sarv swapna purn hou de,
+        ani tujhya ayushyat nehmich anand bharlela asu de. ✨
+
+        Aapan asech ekmekansobat rahu,
+        naveen memories create karu,
+        ekmekancha haat kadhi sodnar nahi,
+        ani aapli love story ayushyabhar lihit rahu. 💑
+
+        Thank You For Coming Into My Life.
+        Thank You For Loving Me.
+        Thank You For Being Mine. ❤️
+
+        🎉 Happy Birthday My Love 🎉<br>
+        🎂 Happy Birthday My Queen 👑<br>
+        💖 Happy Birthday My Forever Princess 💖<br><br>
+
+        I Love You More Than Yesterday,
+        Less Than Tomorrow,
+        And Forever Till My Last Breath. ❤️♾️🌹
+    </p>
+</div>
+
+ 
+
+  <!-- Our Beautiful Memories expanded -->
+  <div class="section-title">✨ Precious Moments We Share ✨</div>
+  <div class="memories-grid">
+    <div class="memory-card"><i class="fas fa-video"></i><h3>Late Night Calls</h3><p>Ratree video calls & endless laughter — your voice heals me.</p></div>
+    <div class="memory-card"><i class="fas fa-comments"></i><h3>Sweet Chats</h3><p>Every text, every 'I love you', every goodnight makes my heart full.</p></div>
+    <div class="memory-card"><i class="fas fa-motorcycle"></i><h3>2 Wheeler Rides</h3><p>Wind in hair, arms around me — pure magic moments.</p></div>
+    <div class="memory-card"><i class="fas fa-calendar-heart"></i><h3>Special Meetups</h3><p>Bhetan chi maja, tujhya sobat ghetlele pratek divas swargasaar.</p></div>
+    <div class="memory-card"><i class="fas fa-champagne-glasses"></i><h3>Candlelight Dates</h3><p>Romantic dinners & cozy nights — I treasure us.</p></div>
+  </div>
+
+  <!-- Extra Countdown till your special day (fun addition) -->
+  <div class="countdown-box">
+    <h3 style="font-size:1.8rem; margin-bottom:0.8rem;">⏳ Countdown to your Special Day ⏳</h3>
+    <div class="countdown-timer" id="countdownTimer">
+      <div><span id="days">00</span> Days</div>
+      <div><span id="hours">00</span> Hours</div>
+      <div><span id="minutes">00</span> Mins</div>
+      <div><span id="seconds">00</span> Secs</div>
+    </div>
+    <p style="margin-top:0.8rem;">✨ Every second brings more love to you, my princess ✨</p>
+  </div>
+
+  <!-- timeline of adventures enhanced -->
+  <div class="section-title">❤️ Our Beautiful Journey ❤️</div>
+  <div class="timeline">
+    <div class="timeline-item"><i class="fas fa-moon"></i><span>🌙 Night Calls til 3AM</span></div>
+    <div class="timeline-item"><i class="fas fa-comment-dots"></i><span>💬 Infinite Chats</span></div>
+    <div class="timeline-item"><i class="fas fa-hand-holding-heart"></i><span>🤝 Sweet Meetups</span></div>
+    <div class="timeline-item"><i class="fas fa-bicycle"></i><span>🏍️ 2 Wheeler Adventures</span></div>
+    <div class="timeline-item"><i class="fas fa-cake-candles"></i><span>🎉 Birthday Surprises</span></div>
+    <div class="timeline-item"><i class="fas fa-umbrella-beach"></i><span>🌊 Future Plans</span></div>
+  </div>
+
+  <!-- Heartfelt letter with all pet names and beautiful emotions -->
+  <div class="letter">
+    <i class="fas fa-envelope-open-text" style="font-size: 3rem; color:#d24d74;"></i>
+    <p>
+      My dearest <strong>Baby, Bala, Bae, Babe, Sweetie, Sweetheart, Princess, Jaan</strong> 💕<br><br>
+      Tujhya sobat mi khup vel spend keli — ratree video calls, chat, bhetan, ani 2 wheeler vr firan 😍. 
+      Pratek divas tujhyasobat special aahe. Tujhya birthday sathi (12/06/26) he grand website gift aahe — 
+      tujhya sarv pet names ni banavlela, full of love and surprises. Tu majhya life chi princess aahes. 
+      Happy Birthday my Sweetheart! Mi tujhya sobat ajun khup memories create karto. I LOVE YOU more than the stars in the universe. ❤️
+    </p>
+    <div style="margin-top: 1.5rem;">
+      <i class="fas fa-heart" style="color: #ed6a91;"></i> <i class="fas fa-heart" style="color:#ed6a91;"></i> <i class="fas fa-heart" style="color:#ed6a91;"></i> 
+      <i class="fas fa-heart" style="color:#ff4d6d;"></i> <i class="fas fa-infinity"></i>
+    </div>
+  </div>
+
+  <!-- Gift & surprise interaction (bigger) -->
+  <div class="footer-message">
+    <h2>🎀 My Princess, My Everything 🎀</h2>
+    <p style="margin-top: 15px; font-size:1.2rem;">You make my world brighter every single day. I love you Baby, Bala, Babe, Sweetheart!</p>
+    <button class="btn-love" id="surpriseBtn"><i class="fas fa-gift"></i> 🎁 Click for Grand Surprise! 🎁</button>
+  </div>
+
+  <div style="text-align: center; margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+    Made with infinite love for my Sweetheart | 12 June 2026 🎂✨
+  </div>
+</div>
+
+<!-- surprise modal (bigger and romantic) -->
+<div id="surpriseModal" class="surprise-modal">
+  <div class="modal-content">
+    <i class="fas fa-crown"></i>
+    <h2 style="color:#ae3b60; font-size:2rem;">✨ Surprise My Love ✨</h2>
+    <p style="margin: 1rem 0; font-size:1.2rem;">Happy Birthday my <strong>Baby, Bala, Bae, Babe, Sweetie, Sweetheart & Princess</strong>! 🥳<br>
+    Tujhya sobat ratri video call, gupchup, 2 wheeler vr firan — all these are my favorite moments. <br>
+    <span style="font-size:1.5rem;">💖 I LOVE YOU INFINITE 💖</span><br>
+    This world is more beautiful because of you. Let's make forever memories!</p>
+    <button class="close-modal" id="closeModalBtn"><i class="fas fa-heart"></i> Aww, I love you too!</button>
+  </div>
+</div>
+
+<script>
+  // Image error handler with beautiful SVG placeholder
+  window.handleImageError = function(imgElement) {
+    if (!imgElement) return;
+    if (imgElement.src.includes('data:image') || imgElement.getAttribute('data-fallback-set') === 'true') return;
+    imgElement.setAttribute('data-fallback-set', 'true');
+    const svgData = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23ffe0e7'/%3E%3Ctext x='50%25' y='45%25' font-size='26' fill='%23c43a6b' text-anchor='middle' font-family='Quicksand, sans-serif'%3E📸 Our Beautiful Memory%3C/text%3E%3Ctext x='50%25' y='55%25' font-size='22' fill='%23d45a7a' text-anchor='middle' font-family='Quicksand'%3E❤️ I Love You Princess ❤️%3C/text%3E%3C/svg%3E`;
+    imgElement.src = svgData;
+    imgElement.classList.add('error-fallback');
+  };
+  document.querySelectorAll('.photo-card img').forEach(img => {
+    img.addEventListener('error', function() { handleImageError(this); });
+    if (img.complete && (img.naturalWidth === 0 || img.naturalHeight === 0)) handleImageError(img);
+  });
+
+  // Confetti effect and floating hearts upgraded
+  function createFloatingHeart() {
+    const heart = document.createElement('i');
+    heart.classList.add('fas', 'fa-heart', 'floating-heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '-20px';
+    heart.style.color = `hsl(${Math.random() * 30 + 340}, 85%, 65%)`;
+    heart.style.fontSize = Math.random() * 24 + 16 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+  }
+  function startConfetti() {
+    for(let i=0;i<60;i++) {
+      setTimeout(() => createFloatingHeart(), i*60);
+    }
+  }
+
+  // Countdown Timer for 12 June 2026
+  function updateCountdown() {
+    const target = new Date('June 12, 2026 00:00:00').getTime();
+    const now = new Date().getTime();
+    const diff = target - now;
+    if(diff <= 0) {
+      document.getElementById('days').innerText = '00';
+      document.getElementById('hours').innerText = '00';
+      document.getElementById('minutes').innerText = '00';
+      document.getElementById('seconds').innerText = '00';
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (86400000)) / (3600000));
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').innerText = days < 10 ? '0'+days : days;
+    document.getElementById('hours').innerText = hours < 10 ? '0'+hours : hours;
+    document.getElementById('minutes').innerText = minutes < 10 ? '0'+minutes : minutes;
+    document.getElementById('seconds').innerText = seconds < 10 ? '0'+seconds : seconds;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Modal and surprise trigger
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  const modal = document.getElementById('surpriseModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  function openModal() { modal.style.display = 'flex'; startConfetti(); for(let i=0;i<50;i++) setTimeout(()=>createFloatingHeart(), i*30); }
+  function closeModal() { modal.style.display = 'none'; }
+  surpriseBtn.addEventListener('click', openModal);
+  closeModalBtn.addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+  // Auto floating hearts and dynamic title effects
+  let heartInterval = setInterval(() => { if(document.hasFocus()) createFloatingHeart(); }, 1200);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearInterval(heartInterval);
+    else { clearInterval(heartInterval); heartInterval = setInterval(() => { if(document.hasFocus()) createFloatingHeart(); }, 1200); }
+  });
+  // dynamic title love messages
+  let titleState = true;
+  setInterval(() => {
+    if(document.hasFocus() && modal.style.display !== 'flex') {
+      document.title = titleState ? "🎂 Happy Birthday My Princess! 🎂💖" : "💕 I Love You Baby, Bala! 💕";
+      titleState = !titleState;
+    } else { document.title = "My Sweetheart's Birthday 🎀"; }
+  }, 2800);
+  
+  // Add animation on photo cards and additional love burst
+  const photoCards = document.querySelectorAll('.photo-card');
+  photoCards.forEach(card => {
+    card.addEventListener('click', () => { for(let i=0;i<12;i++) setTimeout(()=>createFloatingHeart(), i*40); });
+  });
+
+  // Animate titles using anime.js (gentle floating)
+  anime({
+    targets: '.hero h1',
+    translateY: [0, -8, 0],
+    duration: 3000,
+    loop: true,
+    easing: 'easeInOutSine'
+  });
+  anime({
+    targets: '.pet',
+    scale: [1, 1.03, 1],
+    duration: 2000,
+    delay: anime.stagger(100),
+    loop: true,
+    direction: 'alternate'
+  });
+  // add a big confetti effect on page load
+  window.addEventListener('load', () => {
+    for(let i=0;i<40;i++) setTimeout(()=>createFloatingHeart(), i*50);
+  });
+  // also enhance with click any memory grid to produce hearts
+  document.querySelectorAll('.memory-card').forEach(card => {
+    card.addEventListener('click', () => { for(let i=0;i<8;i++) setTimeout(()=>createFloatingHeart(), i*30); });
+  });
+  
+  // final birthday message special console love
+  console.log("%c✨ Happy Birthday My Princess! I love you to the moon and back! ✨", "color: #d43f6b; font-size: 20px; font-weight: bold;");
+</script>
+</body>
+</html>
